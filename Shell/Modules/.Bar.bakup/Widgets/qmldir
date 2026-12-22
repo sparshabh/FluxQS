@@ -1,0 +1,3 @@
+module qs.Modules.Bar.Widgets
+singleton Positions 1.0 Positions.qml
+Pills 1.0 Pills.qml

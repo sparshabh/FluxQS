@@ -1,0 +1,1 @@
+/home/sparsha/.config/Hydrogen/Colors/Colors/hyprland/hyprland-colors.lua

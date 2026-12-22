@@ -1,0 +1,22 @@
+{
+  "wallpaper": "{{ image | default('') }}",
+  "alpha": "100",
+  "colors": {
+    "color0": "{{ colors.surface }}",
+    "color1": "{{ colors.red }}",
+    "color2": "{{ colors.green }}",
+    "color3": "{{ colors.primary }}",
+    "color4": "{{ colors.blue }}",
+    "color5": "{{ colors.secondary }}",
+    "color6": "{{ colors.tertiary }}",
+    "color7": "{{ colors.on_surface }}",
+    "color8": "{{ colors.surface_variant }}",
+    "color9": "{{ colors.error }}",
+    "color10": "{{ colors.primary }}",
+    "color11": "{{ colors.secondary }}",
+    "color12": "{{ colors.primary }}",
+    "color13": "{{ colors.secondary }}",
+    "color14": "{{ colors.tertiary }}",
+    "color15": "{{ colors.on_surface }}"
+  }
+}

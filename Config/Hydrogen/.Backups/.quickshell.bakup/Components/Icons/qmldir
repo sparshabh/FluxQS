@@ -1,0 +1,3 @@
+module qs.Components.Icons
+Icon 1.0 Icon.qml
+WeatherIcon 1.0 WeatherIcon.qml

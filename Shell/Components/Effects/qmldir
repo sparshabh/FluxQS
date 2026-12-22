@@ -1,0 +1,5 @@
+module qs.Components.Effects
+StateLayer 1.0 StateLayer.qml
+FocusRing 1.0 FocusRing.qml
+ElevationShadow 1.0 ElevationShadow.qml
+GlowEffect 1.0 GlowEffect.qml

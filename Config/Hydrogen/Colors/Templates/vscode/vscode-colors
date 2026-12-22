@@ -1,0 +1,16 @@
+{{ colors.surface }}
+{{ colors.on_surface }}
+{{ colors.secondary }}
+{{ colors.tertiary }}
+{{ colors.primary }}
+{{ colors.tertiary }}
+{{ colors.secondary_container }}
+{{ colors.on_surface_variant }}
+{{ colors.surface_variant }}
+{{ colors.surface_bright }}
+{{ colors.secondary }}
+{{ colors.tertiary }}
+{{ colors.primary }}
+{{ colors.tertiary }}
+{{ colors.primary_container }}
+{{ colors.on_surface }}

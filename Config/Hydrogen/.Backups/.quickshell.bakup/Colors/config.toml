@@ -1,0 +1,20 @@
+# Mini-matugen fan-out rules.
+#
+# Every section points at the single palette source (Colors/Colors.json) and
+# writes a standalone Colors.qml singleton for one module. Paths are relative
+# to the quickshell/ directory. Run Colors/generate.py after palette changes.
+
+[colors_Root]
+input_path = "Colors/Colors.json"
+output_path = "Colors/Colors.qml"
+singleton = true
+
+[colors_Components]
+input_path = "Colors/Colors.json"
+output_path = "Components/Colors.qml"
+singleton = true
+
+[colors_Modules.Bar]
+input_path = "Colors/Colors.json"
+output_path = "Modules/Bar/Colors.qml"
+singleton = true

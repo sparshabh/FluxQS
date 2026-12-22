@@ -1,0 +1,4 @@
+module qs.Modules.Bar
+singleton Colors 1.0 Colors.qml
+singleton Variables 1.0 Variables.qml
+Bar 1.0 Bar.qml

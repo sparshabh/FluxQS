@@ -1,0 +1,89 @@
+#  HYDROGEN | Btop
+
+
+# Colors should be in 6 or 2 character hexadecimal or single spaced rgb decimal: "#RRGGBB", "#BW" or "0-255 0-255 0-255"
+# example for white: "#ffffff", "#ff" or "255 255 255".
+
+# All graphs and meters can be gradients
+# For single color graphs leave "mid" and "end" variable empty.
+# Use "start" and "end" variables for two color gradient
+# Use "start", "mid" and "end" for three color gradient
+
+# Main background, empty for terminal default, need to be empty if you want transparent background
+theme[main_bg]=""
+
+# Main text color
+theme[main_fg]="{{ colors.on_surface }}"
+
+# Title color for boxes
+theme[title]="{{ colors.primary }}"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="{{ colors.secondary }}"
+
+# Background color of selected item in processes box
+theme[selected_bg]="{{ colors.primary }}"
+
+# Foreground color of selected item in processes box
+theme[selected_fg]="{{ colors.on_primary }}"
+
+# Color of inactive/disabled text
+theme[inactive_fg]="{{ colors.on_surface_variant }}"
+
+# Misc colors for processes box including mini cpu graphs, details memory graph and details status text
+theme[proc_misc]="{{ colors.tertiary }}"
+
+# Cpu box outline color
+theme[cpu_box]="{{ colors.outline }}"
+
+# Memory/disks box outline color
+theme[mem_box]="{{ colors.outline }}"
+
+# Net up/down box outline color
+theme[net_box]="{{ colors.outline }}"
+
+# Processes box outline color
+theme[proc_box]="{{ colors.outline }}"
+
+# Box divider line and small boxes line color
+theme[div_line]="{{ colors.outline_variant }}"
+
+# Temperature graph colors
+theme[temp_start]="{{ colors.secondary }}"
+theme[temp_mid]="{{ colors.primary }}"
+theme[temp_end]="{{ colors.error }}"
+
+# CPU graph colors
+theme[cpu_start]="{{ colors.secondary }}"
+theme[cpu_mid]="{{ colors.primary }}"
+theme[cpu_end]="{{ colors.error }}"
+
+# Mem/Disk free meter
+theme[free_start]="{{ colors.secondary }}"
+theme[free_mid]=""
+theme[free_end]="{{ colors.secondary_container }}"
+
+# Mem/Disk cached meter
+theme[cached_start]="{{ colors.tertiary }}"
+theme[cached_mid]=""
+theme[cached_end]="{{ colors.tertiary_container }}"
+
+# Mem/Disk available meter
+theme[available_start]="{{ colors.primary }}"
+theme[available_mid]=""
+theme[available_end]="{{ colors.primary_container }}"
+
+# Mem/Disk used meter
+theme[used_start]="{{ colors.error }}"
+theme[used_mid]=""
+theme[used_end]="{{ colors.error_container }}"
+
+# Download graph colors
+theme[download_start]="{{ colors.secondary }}"
+theme[download_mid]="{{ colors.primary }}"
+theme[download_end]="{{ colors.tertiary }}"
+
+# Upload graph colors
+theme[upload_start]="{{ colors.secondary }}"
+theme[upload_mid]="{{ colors.primary }}"
+theme[upload_end]="{{ colors.tertiary }}"

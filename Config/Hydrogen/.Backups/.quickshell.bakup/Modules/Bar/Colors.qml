@@ -1,0 +1,50 @@
+pragma Singleton
+
+import QtQuick
+import Quickshell
+
+Singleton {
+    id: root
+
+    property color blue: "#82B1FF"
+    property color error: "#ffb4ab"
+    property color error_container: "#93000a"
+    property color green: "#00E676"
+    property color inverse_on_surface: "#392e2b"
+    property color inverse_primary: "#8f4c36"
+    property color inverse_surface: "#f1dfda"
+    property color on_error: "#690005"
+    property color on_error_container: "#ffdad6"
+    property color on_primary: "#561f0d"
+    property color on_primary_container: "#ffdbd0"
+    property color on_secondary: "#442a22"
+    property color on_secondary_container: "#ffdbd0"
+    property color on_surface: "#f1dfda"
+    property color on_surface_variant: "#d8c2bc"
+    property color on_tertiary: "#3a3005"
+    property color on_tertiary_container: "#f4e2a7"
+    property color orange: "#FFAB40"
+    property color outline: "#a08c87"
+    property color outline_variant: "#53433f"
+    property color pink: "#FF4081"
+    property color primary: "#ffb59e"
+    property color primary_container: "#723521"
+    property color purple: "#AA00FF"
+    property color red: "#FF8A80"
+    property color sapphire: "#536DFE"
+    property color secondary: "#e7bdb1"
+    property color secondary_container: "#5d4037"
+    property color surface: "#1a110f"
+    property color surface_bright: "#423734"
+    property color surface_container: "#271d1b"
+    property color surface_container_high: "#322825"
+    property color surface_container_highest: "#3d322f"
+    property color surface_container_low: "#231917"
+    property color surface_container_lowest: "#140c0a"
+    property color surface_dim: "#1a110f"
+    property color surface_variant: "#53433f"
+    property color tertiary: "#d7c68d"
+    property color tertiary_container: "#52461a"
+    property color text: "#f1dfda"
+    property color yellow: "#FFFF8D"
+}

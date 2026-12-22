@@ -1,0 +1,18 @@
+# Rust / Cargo build outputs
+**/target/
+**/*.rs.bk
+*.pdb
+
+# Generated color outputs & caches
+Colors/Colors/
+**/Colors/Colors/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+.DS_Store
+
+# Nested Engine repository
+Config/Hydrogen/Colors/Engine/.git/
+
+Config/Hydrogen/Colors/Engine/
