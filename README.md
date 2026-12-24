@@ -1,5 +1,7 @@
 ![Warning](https://img.shields.io/badge/WARNING-CURRENTLY%20IN%20DEVELOPMENT-FFA6A6?style=for-the-badge&labelColor=101418)
 
+Disclaimer: Dont download anything, or your system might break 😭
+
 <div align="center">
   
 <!-- HEADER -->
@@ -21,3 +23,4 @@
 <a href="https://discord.gg/"><kbd> <br> 👾 Discord <br> </kbd></a>
 
 </div>
+
