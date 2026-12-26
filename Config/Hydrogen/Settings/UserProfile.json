@@ -1,0 +1,21 @@
+{
+  "user": {
+    "name": "Sparsha",
+    "username": "sparsha",
+    "avatar": "/home/sparsha/.config/Hydrogen/Settings/qs_avatar_rounded.png",
+    "avatarSource": "/home/sparsha/Pictures/user"
+  },
+  "location": {
+    "city": "Bharatpur",
+    "province": "Bagmati",
+    "country": "Nepal",
+    "timezone": "Asia/Kathmandu"
+  },
+  "preferences": {
+    "clockFormat": "12h",
+    "temperatureUnit": "C",
+    "weekStart": "Sunday",
+    "includeSaturdayAsHoliday": true,
+    "fontFamily": "Google Sans Flex"
+  }
+}

@@ -1,0 +1,4 @@
+module qs.Modules.Desktop
+singleton Variables 1.0 Variables.qml
+singleton Positions 1.0 Positions.qml
+Widgets 1.0 Widgets.qml

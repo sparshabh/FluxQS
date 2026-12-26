@@ -1,0 +1,59 @@
+[btop]
+input = "Colors/btop.theme"
+output = "~/.config/btop/themes/hydrogen.theme"
+
+[cava]
+input = "Colors/cava-colors.ini"
+output = "~/.config/cava/config"
+
+[gtk]
+input = "Colors/gtk-colors.css"
+output = "~/.config/gtk-3.0/gtk.css"
+
+[gtk4]
+input = "Colors/gtk-colors.css"
+output = "~/.config/gtk-4.0/colors.css"
+
+[hyprland]
+input = "Colors/hyprland-colors.lua"
+output = "~/.config/hypr/colors.lua"
+
+[kitty]
+input = "Colors/kitty-colors.conf"
+output = "~/.config/kitty/colors.conf"
+
+[midnight_discord]
+input = "Colors/midnight-discord.css"
+output = "~/.config/vesktop/themes/midnight-discord.css"
+
+[pywalfox]
+input = "Colors/pywalfox-colors.json"
+output = "~/.cache/wal/colors.json"
+
+[quickshell]
+input = "Colors/quickshell-colors.qml"
+output = "~/.config/quickshell/Colors.qml"
+
+[quickshell_bar]
+input = "Colors/quickshell-colors.qml"
+output = "~/.config/quickshell/Modules/Bar/Colors.qml"
+
+[quickshell_components]
+input = "Colors/quickshell-colors.qml"
+output = "~/.config/quickshell/Components/Colors.qml"
+
+[rofi]
+input = "Colors/rofi-colors.rasi"
+output = "~/.config/rofi/colors.rasi"
+
+[starship]
+input = "Colors/starship.toml"
+output = "~/.config/starship.toml"
+
+[vscode]
+input = "Colors/vscode-colors"
+output = "~/.cache/matugen/vscode-colors"
+
+[vscode_json]
+input = "Colors/vscode-colors.json"
+output = "~/.cache/matugen/vscode-colors.json"

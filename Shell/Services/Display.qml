@@ -100,7 +100,7 @@ Singleton {
                 setBrightnessProcess.command = ["brightnessctl", "-c", "backlight", "set", pct + "%"]
                 setBrightnessProcess.running = true
             } else if (display.brightnessBackend === "ddcutil") {
-                setBrightnessProcess.command = ["ddcutil", "setvcp", "10", String(pct)]
+                setBrightnessProcess.command = ["ddcutil", "--bus", "12", "--noverify", "--sleep-multiplier", "0.2", "setvcp", "10", String(pct)]
                 setBrightnessProcess.running = true
             }
         }

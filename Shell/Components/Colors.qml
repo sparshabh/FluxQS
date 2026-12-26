@@ -1,68 +1,48 @@
 pragma Singleton
-
 import QtQuick
-import Quickshell
-import Quickshell.Io
 
-Singleton {
-    id: root
+QtObject {
+    readonly property color surface: "#13140d"
+    readonly property color surface_dim: "#13140d"
+    readonly property color surface_bright: "#393a31"
+    readonly property color surface_variant: "#47483b"
+    readonly property color surface_container_lowest: "#0e0f08"
+    readonly property color surface_container_low: "#1b1c14"
+    readonly property color surface_container: "#202018"
+    readonly property color surface_container_high: "#2a2b22"
+    readonly property color surface_container_highest: "#35352d"
+    readonly property color on_surface: "#e5e3d6"
+    readonly property color on_surface_variant: "#c8c7b7"
+    readonly property color primary: "#c3cd7b"
+    readonly property color on_primary: "#2e3400"
+    readonly property color primary_container: "#434b05"
+    readonly property color on_primary_container: "#dfe995"
+    readonly property color secondary: "#c7c9a7"
+    readonly property color on_secondary: "#2f321a"
+    readonly property color secondary_container: "#46492f"
+    readonly property color on_secondary_container: "#e3e5c1"
+    readonly property color tertiary: "#a2d0c2"
+    readonly property color on_tertiary: "#06372d"
+    readonly property color tertiary_container: "#224e43"
+    readonly property color on_tertiary_container: "#beecdd"
+    readonly property color error: "#ffb4ab"
+    readonly property color on_error: "#690005"
+    readonly property color error_container: "#93000a"
+    readonly property color on_error_container: "#ffdad6"
+    readonly property color outline: "#929283"
+    readonly property color outline_variant: "#47483b"
+    readonly property color inverse_surface: "#e5e3d6"
+    readonly property color inverse_on_surface: "#303128"
+    readonly property color inverse_primary: "#5b631e"
+    readonly property color red: "#FF8A80"
+    readonly property color blue: "#82B1FF"
+    readonly property color green: "#00E676"
+    readonly property color yellow: "#FFFF8D"
+    readonly property color pink: "#FF4081"
+    readonly property color orange: "#FFAB40"
+    readonly property color sapphire: "#536DFE"
+    readonly property color purple: "#AA00FF"
 
-    property var palette: ({})
-
-    FileView {
-        id: colorFile
-        path: Quickshell.env("HOME") + "/.config/Hydrogen/Colors/Colors/quickshell/quickshell.json"
-        watchChanges: true
-        blockLoading: true
-        onFileChanged: reload()
-        onLoaded: {
-            try {
-                root.palette = JSON.parse(text())
-            } catch (e) {
-                console.warn("Colors.qml JSON parse error:", e)
-            }
-        }
-    }
-
-    readonly property color blue: root.palette.blue ?? "#82B1FF"
-    readonly property color error: root.palette.error ?? "#ffb4ab"
-    readonly property color error_container: root.palette.error_container ?? "#93000a"
-    readonly property color green: root.palette.green ?? "#00E676"
-    readonly property color inverse_on_surface: root.palette.inverse_on_surface ?? "#392e2b"
-    readonly property color inverse_primary: root.palette.inverse_primary ?? "#8f4c36"
-    readonly property color inverse_surface: root.palette.inverse_surface ?? "#f1dfda"
-    readonly property color on_error: root.palette.on_error ?? "#690005"
-    readonly property color on_error_container: root.palette.on_error_container ?? "#ffdad6"
-    readonly property color on_primary: root.palette.on_primary ?? "#561f0d"
-    readonly property color on_primary_container: root.palette.on_primary_container ?? "#ffdbd0"
-    readonly property color on_secondary: root.palette.on_secondary ?? "#442a22"
-    readonly property color on_secondary_container: root.palette.on_secondary_container ?? "#ffdbd0"
-    readonly property color on_surface: root.palette.on_surface ?? "#f1dfda"
-    readonly property color on_surface_variant: root.palette.on_surface_variant ?? "#d8c2bc"
-    readonly property color on_tertiary: root.palette.on_tertiary ?? "#3a3005"
-    readonly property color on_tertiary_container: root.palette.on_tertiary_container ?? "#f4e2a7"
-    readonly property color orange: root.palette.orange ?? "#FFAB40"
-    readonly property color outline: root.palette.outline ?? "#a08c87"
-    readonly property color outline_variant: root.palette.outline_variant ?? "#53433f"
-    readonly property color pink: root.palette.pink ?? "#FF4081"
-    readonly property color primary: root.palette.primary ?? "#ffb59e"
-    readonly property color primary_container: root.palette.primary_container ?? "#723521"
-    readonly property color purple: root.palette.purple ?? "#AA00FF"
-    readonly property color red: root.palette.red ?? "#FF8A80"
-    readonly property color sapphire: root.palette.sapphire ?? "#536DFE"
-    readonly property color secondary: root.palette.secondary ?? "#e7bdb1"
-    readonly property color secondary_container: root.palette.secondary_container ?? "#5d4037"
-    readonly property color surface: root.palette.surface ?? "#1a110f"
-    readonly property color surface_bright: root.palette.surface_bright ?? "#423734"
-    readonly property color surface_container: root.palette.surface_container ?? "#271d1b"
-    readonly property color surface_container_high: root.palette.surface_container_high ?? "#322825"
-    readonly property color surface_container_highest: root.palette.surface_container_highest ?? "#3d322f"
-    readonly property color surface_container_low: root.palette.surface_container_low ?? "#231917"
-    readonly property color surface_container_lowest: root.palette.surface_container_lowest ?? "#140c0a"
-    readonly property color surface_dim: root.palette.surface_dim ?? "#1a110f"
-    readonly property color surface_variant: root.palette.surface_variant ?? "#53433f"
-    readonly property color tertiary: root.palette.tertiary ?? "#d7c68d"
-    readonly property color tertiary_container: root.palette.tertiary_container ?? "#52461a"
-    readonly property color yellow: root.palette.yellow ?? "#FFFF8D"
-    readonly property color text: root.on_surface
+    readonly property color text: on_surface
+    readonly property color errorColor: error
 }

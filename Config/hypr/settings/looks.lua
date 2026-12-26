@@ -1,3 +1,9 @@
+local function to_argb_num(hex, alpha_hex)
+  local clean = tostring(hex):gsub("^0x", ""):gsub("^#", "")
+  if #clean == 8 then clean = clean:sub(3) end
+  return tonumber((alpha_hex or "ff") .. clean, 16)
+end
+
 local colors = require("colors")
 
 hl.config({
@@ -23,7 +29,7 @@ hl.config({
 			enabled = true,
 			range = 4,
 			render_power = 3,
-			color = 0xee1a1a1a,
+			color = to_argb_num(colors.surface_container_lowest, "ee"),
 		},
 		blur = {
 			enabled = true,

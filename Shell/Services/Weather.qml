@@ -58,7 +58,7 @@ Singleton {
             weatherColor = Colors.primary
         } else if (owmId === 803 || owmId === 804) {
             weatherIcon = "cloud"
-            weatherColor = Colors.textVariant
+            weatherColor = Colors.on_surface_variant
         } else if (owmId >= 700 && owmId < 800) {
             weatherIcon = "foggy"
             weatherColor = Colors.outline
@@ -109,7 +109,7 @@ Singleton {
                 condition: "Overcast",
                 icon: "cloudy",
                 glyph: "cloud",
-                color: Colors.textVariant
+                color: Colors.on_surface_variant
             }
         }
         if (owmId >= 700 && owmId < 800) {

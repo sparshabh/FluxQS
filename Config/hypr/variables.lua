@@ -11,7 +11,7 @@ return {
 	cursorSize = 20,
 
 	-- Resources
-	wallpaper = "$HOME/Pictures/Wallpapers/Reflection.jpg",
+	bootup = "~/.config/Hydrogen/Scripts/boot.sh",
 	randomWallpaper = "~/.config/hypr/scripts/random_wallpaper.sh",
 
 	-- System Apps

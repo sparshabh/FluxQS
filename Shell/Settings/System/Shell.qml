@@ -40,5 +40,5 @@ Singleton {
 
     // Config locations owned by this shell.
     readonly property string shellConfig: config + "/quickshell"
-    readonly property string generatedColors: config + "/Hydrogen/Colors/Colors/quickshell/quickshell.json"
+    readonly property string generatedColors: config + "/Hydrogen/Colors/Colors/quickshell.json"
 }

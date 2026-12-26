@@ -1,1 +1,38 @@
-/home/sparsha/.config/Hydrogen/Colors/Colors/cava/cava-colors.ini
+#  HYDROGEN | Cava
+
+[general]
+
+[input]
+method = pipewire
+source = auto
+
+[output]
+method = noncurses
+orientation = bottom
+channels = stereo
+mono_option = average
+reverse = 0
+xaxis = none
+alacritty_sync = 0
+continuous_rendering = 0
+disable_blanking = 0
+show_idle_bar_heads = 1
+waveform = 0
+
+[color]
+background = default
+foreground = default
+gradient = 1
+gradient_count = 8
+gradient_color_1 = '#393a31'
+gradient_color_2 = '#434b05'
+gradient_color_3 = '#46492f'
+gradient_color_4 = '#224e43'
+gradient_color_5 = '#ffb4ab'
+gradient_color_6 = '#c3cd7b'
+gradient_color_7 = '#c7c9a7'
+gradient_color_8 = '#a2d0c2'
+
+[smoothing]
+
+[eq]

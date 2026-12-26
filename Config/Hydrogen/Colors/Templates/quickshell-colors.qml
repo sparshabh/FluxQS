@@ -1,0 +1,48 @@
+pragma Singleton
+import QtQuick
+
+QtObject {
+    readonly property color surface: "{{ colors.surface }}"
+    readonly property color surface_dim: "{{ colors.surface_dim }}"
+    readonly property color surface_bright: "{{ colors.surface_bright }}"
+    readonly property color surface_variant: "{{ colors.surface_variant }}"
+    readonly property color surface_container_lowest: "{{ colors.surface_container_lowest }}"
+    readonly property color surface_container_low: "{{ colors.surface_container_low }}"
+    readonly property color surface_container: "{{ colors.surface_container }}"
+    readonly property color surface_container_high: "{{ colors.surface_container_high }}"
+    readonly property color surface_container_highest: "{{ colors.surface_container_highest }}"
+    readonly property color on_surface: "{{ colors.on_surface }}"
+    readonly property color on_surface_variant: "{{ colors.on_surface_variant }}"
+    readonly property color primary: "{{ colors.primary }}"
+    readonly property color on_primary: "{{ colors.on_primary }}"
+    readonly property color primary_container: "{{ colors.primary_container }}"
+    readonly property color on_primary_container: "{{ colors.on_primary_container }}"
+    readonly property color secondary: "{{ colors.secondary }}"
+    readonly property color on_secondary: "{{ colors.on_secondary }}"
+    readonly property color secondary_container: "{{ colors.secondary_container }}"
+    readonly property color on_secondary_container: "{{ colors.on_secondary_container }}"
+    readonly property color tertiary: "{{ colors.tertiary }}"
+    readonly property color on_tertiary: "{{ colors.on_tertiary }}"
+    readonly property color tertiary_container: "{{ colors.tertiary_container }}"
+    readonly property color on_tertiary_container: "{{ colors.on_tertiary_container }}"
+    readonly property color error: "{{ colors.error }}"
+    readonly property color on_error: "{{ colors.on_error }}"
+    readonly property color error_container: "{{ colors.error_container }}"
+    readonly property color on_error_container: "{{ colors.on_error_container }}"
+    readonly property color outline: "{{ colors.outline }}"
+    readonly property color outline_variant: "{{ colors.outline_variant }}"
+    readonly property color inverse_surface: "{{ colors.inverse_surface }}"
+    readonly property color inverse_on_surface: "{{ colors.inverse_on_surface }}"
+    readonly property color inverse_primary: "{{ colors.inverse_primary }}"
+    readonly property color red: "{{ colors.red }}"
+    readonly property color blue: "{{ colors.blue }}"
+    readonly property color green: "{{ colors.green }}"
+    readonly property color yellow: "{{ colors.yellow }}"
+    readonly property color pink: "{{ colors.pink }}"
+    readonly property color orange: "{{ colors.orange }}"
+    readonly property color sapphire: "{{ colors.sapphire }}"
+    readonly property color purple: "{{ colors.purple }}"
+
+    readonly property color text: on_surface
+    readonly property color errorColor: error
+}

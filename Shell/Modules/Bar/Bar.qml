@@ -13,7 +13,7 @@ PanelWindow {
     signal toggleOverview()
 
     anchors {
-        bottom: true
+        top: true
         left: true
         right: true
     }

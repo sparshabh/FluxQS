@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 WALLPAPER_DIR="$HOME/Pictures/Wallpapers"
+CURRENT_WALLPAPER="$WALLPAPER_DIR/.current_wallpaper"
 
 # Pick a random image (jpg, jpeg, png, webp, gif)
 WALLPAPER=$(find "$WALLPAPER_DIR" -type f \( \
@@ -22,4 +23,7 @@ awww img "$WALLPAPER" \
   --transition-wave 10,10 \
   --transition-duration 2 \
   --transition-fps 60 &&
-  matugen image "$WALLPAPER" --source-color-index 0
+  matugen image "$WALLPAPER" --source-color-index 0 &&
+  ln -sf "$WALLPAPER" "$CURRENT_WALLPAPER"
+hyprctl reload >/dev/null 2>&1 || true
+pywalfox update >/dev/null 2>&1 || true

@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Effects
 import Quickshell
-import Quickshell.Io
 import Quickshell.Services.Mpris
 import qs.Components.Animations
 import qs.Components.Containers
@@ -12,10 +11,6 @@ import qs.Modules.Bar.Widgets
 
 Pill {
     id: mediaRoot
-
-    readonly property int barCount: Math.max(8, Variables.mediaSampleCount)
-    property var targetBins: []
-    property var smoothBins: []
 
     readonly property var player: {
         const players = Mpris.players?.values ?? []
@@ -35,225 +30,81 @@ Pill {
     readonly property bool isPlaying: player?.playbackState === MprisPlaybackState.Playing
     readonly property bool hasMedia: player !== null && Boolean(player.trackTitle || player.trackArtist || player.identity)
     readonly property string artUrl: player?.trackArtUrl ?? ""
+    readonly property string trackTitle: player?.trackTitle || player?.identity || "No Media is Playing"
 
-    function initBins() {
-        const t = []
-        const s = []
-        for (let i = 0; i < barCount; i++) {
-            t.push(0)
-            s.push(0)
-        }
-        targetBins = t
-        smoothBins = s
+    // Mpris lengths/positions in Quickshell are typically in seconds or microseconds depending on version;
+    // normalize values > 1e6 as microseconds to seconds.
+    function toSeconds(val) {
+        if (val === undefined || val === null || isNaN(val)) return 0
+        const n = Number(val)
+        if (n <= 0) return 0
+        return n > 1e6 ? n / 1e6 : n
     }
 
-    function parseCavaLine(line) {
-        const parts = line.trim().split(";")
-        const next = []
-        for (let i = 0; i < parts.length; i++) {
-            const token = parts[i].trim()
-            if (token.length === 0) continue
-            const val = Number(token)
-            if (!isNaN(val)) {
-                const norm = val > 1.0 ? Math.min(1.0, val / 100.0) : Math.min(1.0, Math.max(0.0, val))
-                next.push(norm)
-            }
-        }
-        if (next.length === 0) return
-
-        const bandCount = 5
-        const bands = []
-        for (let b = 0; b < bandCount; b++) {
-            const start = Math.floor((b / bandCount) * next.length)
-            const end = Math.max(start + 1, Math.floor(((b + 1) / bandCount) * next.length))
-            let sum = 0
-            let n = 0
-            for (let k = start; k < end && k < next.length; k++) {
-                sum += next[k]
-                n++
-            }
-            bands.push(n > 0 ? sum / n : 0)
-        }
-
-        const resampled = []
-        for (let i = 0; i < barCount; i++) {
-            const pos = (i / Math.max(1, barCount - 1)) * (bands.length - 1)
-            const idx = Math.floor(pos)
-            const frac = pos - idx
-            const a = bands[Math.min(bands.length - 1, idx)] ?? 0
-            const b = bands[Math.min(bands.length - 1, idx + 1)] ?? a
-            const smoothFrac = (1 - Math.cos(frac * Math.PI)) * 0.5
-            resampled.push(a + (b - a) * smoothFrac)
-        }
-        targetBins = resampled
+    function formatTime(sec) {
+        const total = Math.max(0, Math.floor(sec))
+        const mins = Math.floor(total / 60)
+        const secs = total % 60
+        const mm = mins < 10 ? "0" + mins : String(mins)
+        const ss = secs < 10 ? "0" + secs : String(secs)
+        return mm + ":" + ss
     }
 
-    Component.onCompleted: initBins()
+    readonly property real lengthSec: toSeconds(player?.length)
+    property real positionSec: toSeconds(player?.position)
 
-    visible: hasMedia
+    readonly property string timestampText: {
+        if (!mediaRoot.hasMedia) return "Idle"
+        if (mediaRoot.lengthSec <= 0) return formatTime(mediaRoot.positionSec)
+        return formatTime(mediaRoot.positionSec) + " / " + formatTime(mediaRoot.lengthSec)
+    }
+
+    readonly property int expandedWidth: Math.max(
+        (typeof Variables !== "undefined" && Variables.mediaActiveWidth ? Variables.mediaActiveWidth : 240),
+        270
+    )
+    readonly property int idleWidth: 176
+
+    onPlayerChanged: positionSec = toSeconds(player?.position)
+
+    Timer {
+        interval: 1000
+        repeat: true
+        running: mediaRoot.hasMedia && mediaRoot.isPlaying
+        onTriggered: {
+            const livePos = mediaRoot.toSeconds(mediaRoot.player?.position)
+            if (livePos > 0 && Math.abs(livePos - mediaRoot.positionSec) > 2) {
+                mediaRoot.positionSec = livePos
+            } else {
+                mediaRoot.positionSec = mediaRoot.lengthSec > 0
+                    ? Math.min(mediaRoot.lengthSec, mediaRoot.positionSec + 1)
+                    : mediaRoot.positionSec + 1
+            }
+        }
+    }
+
+    visible: true
     padding: Variables.pillPadding
     radius: Variables.pillRadius
     color: Colors.surface_container_lowest
     border.width: 0
     clip: true
     implicitHeight: parent?.height ?? Variables.exclusiveZone
-    implicitWidth: visible ? Variables.mediaActiveWidth : 0
+    implicitWidth: mediaRoot.hasMedia ? mediaRoot.expandedWidth : mediaRoot.idleWidth
 
     Behavior on color { CAnim {} }
     Behavior on implicitWidth {
         NumberAnimation { duration: 180; easing.type: Easing.OutCubic }
     }
 
-    Process {
-        id: cavaProc
-        running: mediaRoot.visible && mediaRoot.isPlaying
-        command: [
-            "sh", "-c",
-            "cava -p /dev/stdin << 'EOF'\n" +
-            "[general]\n" +
-            "framerate = 60\n" +
-            "bars = " + mediaRoot.barCount + "\n" +
-            "[smoothing]\n" +
-            "integral = 75\n" +
-            "monstercat = 1\n" +
-            "[output]\n" +
-            "method = raw\n" +
-            "raw_target = /dev/stdout\n" +
-            "data_format = ascii\n" +
-            "ascii_max_range = 100\n" +
-            "bar_delimiter = 59\n" +
-            "frame_delimiter = 10\n" +
-            "EOF"
-        ]
-
-        stdout: SplitParser {
-            onRead: line => mediaRoot.parseCavaLine(line)
-        }
-    }
-
-    FrameAnimation {
-        running: mediaRoot.visible && (mediaRoot.isPlaying || hasActiveEnergy())
-
-        function hasActiveEnergy() {
-            for (let i = 0; i < mediaRoot.smoothBins.length; i++) {
-                if ((mediaRoot.smoothBins[i] ?? 0) > 0.005) return true
-            }
-            return false
-        }
-
-        onTriggered: {
-            const nextSmooth = []
-            let changed = false
-            for (let i = 0; i < mediaRoot.barCount; i++) {
-                const cur = mediaRoot.smoothBins[i] ?? 0
-                const goal = mediaRoot.isPlaying ? (mediaRoot.targetBins[i] ?? 0) : 0
-                const rate = goal > cur ? 0.26 : 0.12
-                const updated = cur + (goal - cur) * rate
-                const clean = updated < 0.003 ? 0 : updated
-                if (Math.abs(clean - cur) > 0.0005) changed = true
-                nextSmooth.push(clean)
-            }
-            if (changed) {
-                mediaRoot.smoothBins = nextSmooth
-                visualizerCanvas.requestPaint()
-            }
-        }
-    }
-
-    // Pill-shaped mask so the visualizer conforms to the literal outer bottom edge & corners
-    Rectangle {
-        id: pillVisualizerMask
-        x: -mediaRoot.padding
-        y: -mediaRoot.padding
-        width: mediaRoot.width
-        height: mediaRoot.height
-        radius: mediaRoot.radius
-        color: "white"
-        visible: false
-        layer.enabled: true
-    }
-
-    Canvas {
-        id: visualizerCanvas
-        x: -mediaRoot.padding
-        y: -mediaRoot.padding
-        width: mediaRoot.width
-        height: mediaRoot.height
-        visible: false
-        layer.enabled: true
-
-        onWidthChanged: requestPaint()
-        onHeightChanged: requestPaint()
-
-        onPaint: {
-            const ctx = getContext("2d")
-            ctx.clearRect(0, 0, width, height)
-            if (width <= 0 || height <= 0) return
-
-            const bins = mediaRoot.smoothBins
-            const count = bins.length
-            if (count < 2) return
-
-            const baseY = height
-            const maxCap = height * 0.90
-            const restHeight = Math.max(2, height * 0.08)
-            const maxWaveHeight = Math.max(4, maxCap - restHeight)
-
-            ctx.beginPath()
-            ctx.moveTo(0, baseY)
-
-            const pts = []
-            for (let i = 0; i < count; i++) {
-                const u = i / (count - 1)
-                const x = u * width
-                const amp = Math.min(1.0, Math.max(0.0, bins[i] ?? 0))
-                const centerWeight = 0.72 + 0.28 * Math.sin(u * Math.PI)
-                const h = restHeight + amp * maxWaveHeight * centerWeight
-                pts.push({ x: x, y: baseY - Math.min(maxCap, h) })
-            }
-
-            ctx.lineTo(pts[0].x, pts[0].y)
-            for (let i = 1; i < pts.length - 1; i++) {
-                const midX = (pts[i].x + pts[i + 1].x) * 0.5
-                const midY = (pts[i].y + pts[i + 1].y) * 0.5
-                ctx.quadraticCurveTo(pts[i].x, pts[i].y, midX, midY)
-            }
-            const last = pts[pts.length - 1]
-            ctx.lineTo(last.x, last.y)
-            ctx.lineTo(width, baseY)
-            ctx.closePath()
-
-            ctx.fillStyle = Qt.rgba(
-                Qt.color(Colors.primary).r,
-                Qt.color(Colors.primary).g,
-                Qt.color(Colors.primary).b,
-                0.22
-            )
-            ctx.fill()
-        }
-    }
-
-    MultiEffect {
-        x: -mediaRoot.padding
-        y: -mediaRoot.padding
-        width: mediaRoot.width
-        height: mediaRoot.height
-        source: visualizerCanvas
-        maskEnabled: true
-        maskSource: pillVisualizerMask
-        maskThresholdMin: 0.5
-        maskSpreadAtMin: 0.25
-        visible: visualizerCanvas.width > 0 && visualizerCanvas.height > 0
-    }
-
     Row {
         id: mainRow
         anchors.fill: parent
-        anchors.leftMargin: Positions.mediaArtLeftMargin + Positions.mediaInnerPadding
+        anchors.leftMargin: 4
         anchors.rightMargin: Positions.mediaControlsRightMargin
-        spacing: Positions.mediaInnerPadding + 4
+        spacing: 10
 
-        // Circular album cover
+        // Rounded-square album art (Serpentinum-style)
         Item {
             id: artContainer
             width: Variables.mediaArtSize
@@ -261,20 +112,20 @@ Pill {
             anchors.verticalCenter: parent.verticalCenter
 
             Rectangle {
-                id: circleMaskSource
+                id: artMaskSource
                 anchors.fill: parent
-                radius: width / 2
+                radius: 6
                 color: "white"
                 visible: false
                 layer.enabled: true
             }
 
             Rectangle {
-                id: artFallbackCircle
+                id: artFallback
                 anchors.fill: parent
-                radius: width / 2
+                radius: 6
                 color: Colors.surface_container_highest
-                visible: !coverArtMasked.visible
+                visible: !mediaRoot.hasMedia || !coverArtMasked.visible
 
                 Icon {
                     anchors.centerIn: parent
@@ -287,7 +138,7 @@ Pill {
             Image {
                 id: rawArtImage
                 anchors.fill: parent
-                source: mediaRoot.artUrl
+                source: mediaRoot.hasMedia ? mediaRoot.artUrl : ""
                 sourceSize: Qt.size(Variables.mediaArtSize * 2, Variables.mediaArtSize * 2)
                 fillMode: Image.PreserveAspectCrop
                 smooth: true
@@ -301,22 +152,50 @@ Pill {
                 anchors.fill: parent
                 source: rawArtImage
                 maskEnabled: true
-                maskSource: circleMaskSource
+                maskSource: artMaskSource
                 maskThresholdMin: 0.5
                 maskSpreadAtMin: 0.25
-                visible: rawArtImage.status === Image.Ready && mediaRoot.artUrl.length > 0
+                visible: mediaRoot.hasMedia && rawArtImage.status === Image.Ready && mediaRoot.artUrl.length > 0
             }
         }
 
-        // Spacer pushing transport controls cleanly to the right
-        Item {
-            width: Math.max(0, parent.width - artContainer.width - controlsRow.width - parent.spacing * 2)
-            height: 1
+        // Title + Timestamp stack
+        Column {
+            id: metaColumn
+            width: mediaRoot.hasMedia
+                ? Math.max(40, parent.width - artContainer.width - controlsRow.width - parent.spacing * 2)
+                : Math.max(40, parent.width - artContainer.width - parent.spacing)
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 1
+
+            Text {
+                id: titleLabel
+                width: parent.width
+                text: mediaRoot.trackTitle
+                color: mediaRoot.hasMedia ? Colors.on_surface : Colors.on_surface_variant
+                font.family: "Google Sans Flex"
+                font.pixelSize: 12
+                font.weight: Font.DemiBold
+                elide: Text.ElideRight
+            }
+
+            Text {
+                id: timeLabel
+                width: parent.width
+                visible: mediaRoot.hasMedia
+                text: mediaRoot.timestampText
+                color: Colors.on_surface_variant
+                font.family: "Google Sans Flex"
+                font.pixelSize: 10
+                font.features: { "tnum": 1 }
+                elide: Text.ElideRight
+            }
         }
 
         // Transport controls: Previous, Play/Pause, Next
         Row {
             id: controlsRow
+            visible: mediaRoot.hasMedia
             anchors.verticalCenter: parent.verticalCenter
             spacing: Positions.mediaControlsSpacing
 
@@ -406,4 +285,3 @@ Pill {
         }
     }
 }
-

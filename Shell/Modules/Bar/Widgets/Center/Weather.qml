@@ -39,12 +39,12 @@ Row {
     }
 
     WeatherIcon {
-        anchors.verticalCenter: parent.verticalCenter
-        visible: UserSettings.Weather.showIcon
-        state: root.weatherState
-        color: root.weatherColor
-        size: UserSettings.Appearance.fontSizeLarge + 2
-    }
+                anchors.verticalCenter: parent.verticalCenter
+                size: 18
+                condition: Services.Weather?.condition ?? ""
+                owmId: Services.Weather?.currentOwmId ?? 800
+                isDay: Services.Weather?.isDay ?? true
+            }
 
     StyledText {
         anchors.verticalCenter: parent.verticalCenter

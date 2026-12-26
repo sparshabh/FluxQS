@@ -1,5 +1,6 @@
 import QtQuick
 import Qt5Compat.GraphicalEffects
+import Quickshell.Io
 import qs.Modules.Bar
 
 Item {
@@ -16,7 +17,7 @@ Item {
     Image {
         id: hydrogenSource
         anchors.fill: parent
-        source: Qt.resolvedUrl("../../../../Assets/icons/Custom/hydrogen.svg")
+        source: Qt.resolvedUrl("../../../../Assets/Custom/hydrogen.svg")
         sourceSize: Qt.size(root.iconSize * 2, root.iconSize * 2)
         fillMode: Image.PreserveAspectFit
         smooth: true

@@ -3,4 +3,4 @@
 [templates.hydrogen]
 input_path = "~/.config/Hydrogen/Colors/Templates/Colors.json"
 output_path = "~/.config/Hydrogen/Colors/Colors/Colors.json"
-post_hook = "hce"
+post_hook = "hce && $HOME/.config/Hydrogen/Colors/deploy.py"

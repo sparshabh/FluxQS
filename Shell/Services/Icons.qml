@@ -39,19 +39,21 @@ Singleton {
     // ------------------------------------------------------------------
     // SVG overrides
     // ------------------------------------------------------------------
-    // Glyphs listed here are rendered from Assets/icons/Custom/*.svg instead of the
+    // Glyphs listed here are rendered from Assets/Custom/*.svg instead of the
     // font. The SVGs keep their own colours and gradients; set
     // `iconTint: true` on a widget if a particular SVG should be themed.
     readonly property var svgFiles: ({
         "search": "search.svg",
         "overview": "overview.svg",
-        "hydrogen": "hydrogen.svg"
+        "hydrogen": "hydrogen.svg",
+        "ethernet": "ethernet.svg",
+        "tray": "tray.svg"
     })
 
     // URL of the SVG override for `glyph`, or "" when the glyph uses the font.
     function svgSource(glyph) {
         const file = root.svgFiles[glyph]
-        return file === undefined ? "" : Qt.resolvedUrl("../Assets/icons/Custom/" + file)
+        return file === undefined ? "" : Qt.resolvedUrl("../Assets/Custom/" + file)
     }
 
     // ------------------------------------------------------------------

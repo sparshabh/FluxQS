@@ -73,4 +73,5 @@ QtObject {
     readonly property int mediaSampleCount: 24
     readonly property int mediaBorderWidth: 1
     readonly property real mediaBorderOpacity: 0.5
+
 }

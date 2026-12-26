@@ -1,118 +1,79 @@
 pragma Singleton
-
 import QtQuick
 import Quickshell
-import Quickshell.Networking as QsNet
+import Quickshell.Io
+import qs.Settings.User
 
 Singleton {
-    id: network
+    id: root
 
-    readonly property var wifiDevice: {
-        const devs = QsNet.Networking.devices ? QsNet.Networking.devices.values : []
-        for (let i = 0; i < devs.length; i++) {
-            if (devs[i] && devs[i].type === QsNet.DeviceType.Wifi)
-                return devs[i]
-        }
-        return null
+    readonly property string overrideInterface: (typeof NetworkSettings !== "undefined" && NetworkSettings.interfaceName)
+        ? NetworkSettings.interfaceName.trim()
+        : ""
+
+    property string detectedInterface: ""
+    readonly property string interfaceName: overrideInterface !== "" ? overrideInterface : detectedInterface
+
+    property string interfaceType: "none" // "ethernet" | "wifi" | "none"
+    property bool hasEthernet: interfaceType === "ethernet"
+    property bool wifiConnected: interfaceType === "wifi"
+    property int wifiSignal: 0
+    property bool connected: hasEthernet || wifiConnected
+
+    readonly property string iconName: {
+        if (hasEthernet) return "ethernet"
+        if (!wifiConnected) return "signal_wifi_0_bar"
+        if (wifiSignal < 25) return "network_wifi_1_bar"
+        if (wifiSignal < 50) return "network_wifi_2_bar"
+        if (wifiSignal < 75) return "network_wifi_3_bar"
+        return "signal_wifi_4_bar"
     }
 
-    readonly property var wiredDevice: {
-        const devs = QsNet.Networking.devices ? QsNet.Networking.devices.values : []
-        for (let i = 0; i < devs.length; i++) {
-            if (devs[i] && devs[i].type === QsNet.DeviceType.Wired)
-                return devs[i]
-        }
-        return null
-    }
+    onOverrideInterfaceChanged: detectProc.running = true
 
-    readonly property bool wifiAvailable: wifiDevice !== null
-    readonly property bool wifiEnabled: QsNet.Networking.wifiEnabled
-    readonly property bool scanning: wifiDevice ? wifiDevice.scannerEnabled : false
+    Process {
+        id: detectProc
+        command: [
+            "sh", "-c",
+            "iface='" + root.overrideInterface.replace(/'/g, "'\\''") + "'; " +
+            "if [ -z \"$iface\" ]; then " +
+            "  iface=$(ip -o route show default 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i==\"dev\"){print $(i+1); exit}}'); " +
+            "fi; " +
+            "if [ -z \"$iface\" ] || [ ! -d \"/sys/class/net/$iface\" ]; then " +
+            "  echo 'none||0'; exit 0; " +
+            "fi; " +
+            "oper=$(cat /sys/class/net/$iface/operstate 2>/dev/null); " +
+            "if [ -d \"/sys/class/net/$iface/wireless\" ] || [ -d \"/sys/class/net/$iface/phy80211\" ]; then " +
+            "  sig=$(awk 'NR==3{gsub(/\\./,\"\",$3); print int($3*100/70)}' /proc/net/wireless 2>/dev/null); " +
+            "  [ -z \"$sig\" ] && sig=$(nmcli -t -f DEVICE,ACTIVE,SIGNAL dev wifi 2>/dev/null | awk -F: -v d=\"$iface\" '$1==d && $2==\"yes\"{print $3; exit}'); " +
+            "  [ -z \"$sig\" ] && sig=0; " +
+            "  [ \"$sig\" -gt 100 ] 2>/dev/null && sig=100; " +
+            "  if [ \"$oper\" = \"up\" ] || [ \"$sig\" -gt 0 ]; then echo \"wifi|$iface|$sig\"; else echo \"none|$iface|0\"; fi; " +
+            "else " +
+            "  if [ \"$oper\" = \"up\" ]; then echo \"ethernet|$iface|0\"; else echo \"none|$iface|0\"; fi; " +
+            "fi"
+        ]
+        stdout: SplitParser {
+            onRead: line => {
+                const parts = line.trim().split("|")
+                const type = parts[0] ?? "none"
+                const iface = parts[1] ?? ""
+                const sig = parseInt(parts[2] ?? "0", 10)
 
-    readonly property var _activeWifiNetwork: {
-        if (!wifiDevice || !wifiDevice.networks) return null
-        const nets = wifiDevice.networks.values
-        for (let i = 0; i < nets.length; i++) {
-            if (nets[i] && nets[i].connected)
-                return nets[i]
-        }
-        return null
-    }
-
-    readonly property bool connected: (wifiDevice && wifiDevice.connected)
-        || (wiredDevice && wiredDevice.connected)
-        || false
-
-    readonly property string connectionType: {
-        if (wifiDevice && wifiDevice.connected) return "wifi"
-        if (wiredDevice && wiredDevice.connected) return "ethernet"
-        return "none"
-    }
-
-    readonly property string connectivity: QsNet.NetworkConnectivity.toString(QsNet.Networking.connectivity)
-    readonly property string ssid: _activeWifiNetwork ? _activeWifiNetwork.name : ""
-    readonly property int signalStrength: {
-        if (!_activeWifiNetwork) return 0
-        const s = _activeWifiNetwork.signalStrength
-        return Math.round(s <= 1.0 ? s * 100 : s)
-    }
-
-    readonly property var accessPoints: {
-        if (!wifiDevice || !wifiDevice.networks) return []
-        const nets = wifiDevice.networks.values
-        const list = []
-        for (let i = 0; i < nets.length; i++) {
-            const n = nets[i]
-            if (!n || !n.name) continue
-            const sig = n.signalStrength <= 1.0 ? Math.round(n.signalStrength * 100) : Math.round(n.signalStrength)
-            list.push({
-                ssid: n.name,
-                signalStrength: sig,
-                connected: n.connected,
-                known: n.known,
-                security: QsNet.WifiSecurityType.toString(n.security),
-                stateChanging: n.stateChanging,
-                network: n
-            })
-        }
-        list.sort((a, b) => {
-            if (a.connected !== b.connected) return a.connected ? -1 : 1
-            return b.signalStrength - a.signalStrength
-        })
-        return list
-    }
-
-    function toggleWifi() {
-        QsNet.Networking.wifiEnabled = !QsNet.Networking.wifiEnabled
-    }
-
-    function scan() {
-        if (!wifiDevice) return
-        wifiDevice.scannerEnabled = true
-    }
-
-    function stopScan() {
-        if (!wifiDevice) return
-        wifiDevice.scannerEnabled = false
-    }
-
-    function connectWifi(targetSsid, password) {
-        if (!wifiDevice || !wifiDevice.networks || !targetSsid) return
-        const nets = wifiDevice.networks.values
-        for (let i = 0; i < nets.length; i++) {
-            const n = nets[i]
-            if (n && n.name === targetSsid) {
-                if (password && password.length > 0) {
-                    n.connectWithPsk(password)
-                } else {
-                    n.connect()
-                }
-                return
+                root.detectedInterface = iface
+                root.interfaceType = (type === "ethernet" || type === "wifi") ? type : "none"
+                root.wifiSignal = (type === "wifi" && !isNaN(sig)) ? sig : 0
             }
         }
     }
 
-    function disconnectWifi() {
-        if (_activeWifiNetwork) _activeWifiNetwork.disconnect()
+    Timer {
+        interval: (typeof NetworkSettings !== "undefined" && NetworkSettings.pollIntervalMs)
+            ? NetworkSettings.pollIntervalMs
+            : 5000
+        running: true
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: detectProc.running = true
     }
 }
