@@ -1,9 +1,7 @@
 ![Warning](https://img.shields.io/badge/WARNING-CURRENTLY%20IN%20DEVELOPMENT-FFA6A6?style=for-the-badge&labelColor=101418)
 
-<<<<<<< HEAD
 Disclaimer: Dont download anything, or your system might break 😭
-=======
->>>>>>> 9a1a1c4 (Notifications, OSDs, & Desktop Widgets Added)
+
 
 <div align="center">
   
@@ -27,3 +25,17 @@ Disclaimer: Dont download anything, or your system might break 😭
 
 </div>
 
+---
+
+## Application launcher
+
+Click **Search** in the Hydrogen bar or bind **Super + Space** to the
+following command in your window manager. Hydrogen must already be running.
+
+```sh
+qs ipc call launcher toggle
+```
+
+For a checkout launched with `qs -p`, use the same absolute path to
+`Shell` in the binding. See the [launcher guide](Documentation/Launcher.md)
+for examples, controls and optional dependencies.
