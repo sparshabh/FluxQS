@@ -25,3 +25,16 @@ Disclaimer: Dont download anything, or your system might break 😭
 
 </div>
 
+
+## Application launcher
+
+Click **Search** in the Hydrogen bar or bind **Super + Space** to the
+following command in your window manager. Hydrogen must already be running.
+
+```sh
+qs ipc call launcher toggle
+```
+
+For a checkout launched with `qs -p`, use the same absolute path to
+`Shell` in the binding. See the [launcher guide](Documentation/Launcher.md)
+for examples, controls and optional dependencies.

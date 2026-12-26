@@ -49,11 +49,11 @@ Singleton {
         onExited: (code, status) => {
             clipboard.available = (code === 0)
             if (clipboard.available) {
-                clipboard.errorColor = ""
+                clipboard.error = ""
                 clipboard.refresh()
             } else {
                 clipboard.loading = false
-                clipboard.errorColor = "cliphist or wl-copy not installed"
+                clipboard.error = "cliphist or wl-copy not installed"
             }
         }
     }
@@ -86,7 +86,7 @@ Singleton {
         onExited: (code, status) => {
             if (code !== 0) {
                 clipboard.loading = false
-                clipboard.errorColor = "cliphist list failed with exit code " + code
+                clipboard.error = "cliphist list failed with exit code " + code
             }
         }
     }

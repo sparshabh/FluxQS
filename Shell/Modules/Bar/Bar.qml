@@ -9,6 +9,7 @@ PanelWindow {
     required property var modelData
     screen: modelData ?? null
 
+    signal toggleLauncher()
     signal toggleDashboard()
     signal toggleOverview()
 
@@ -27,6 +28,7 @@ PanelWindow {
     Pills {
         id: barPills
         anchors.fill: parent
+        onToggleLauncher: bar.toggleLauncher()
         onToggleDashboard: bar.toggleDashboard()
         onToggleOverview: bar.toggleOverview()
     }

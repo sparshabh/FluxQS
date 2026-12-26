@@ -1,5 +1,4 @@
 import QtQuick
-import Quickshell.Io
 import Quickshell.Services.SystemTray
 import qs.Components.Animations
 import qs.Components.Containers
@@ -11,6 +10,7 @@ import qs.Modules.Bar.Widgets.Right
 Item {
     id: pillsRoot
 
+    signal toggleLauncher()
     signal toggleDashboard()
     signal toggleOverview()
 
@@ -85,7 +85,7 @@ Item {
                     implicitHeight: 26
                     implicitWidth: Math.min(parent.width, 96)
                     pillRadius: Variables.searchRadius
-                    onClicked: rofiLauncher.running = true
+                    onClicked: pillsRoot.toggleLauncher()
                 }
 
                 Item {
@@ -246,11 +246,5 @@ Item {
                 }
             }
         }
-    }
-
-    Process {
-        id: rofiLauncher
-        command: ["rofi", "-show", "drun"]
-        running: false
     }
 }

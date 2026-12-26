@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import qs.Services
 import qs.Modules.Bar
+import qs.Modules.Launcher
 import qs.Modules.Desktop as DesktopMod
 import qs.Modules.Osd
 import qs.Modules.Notifications
@@ -14,7 +15,10 @@ ShellRoot {
     readonly property int _notifCount: Notifications.items.count
     id: shell
     
+    Launcher { id: launcher }
+
     Bar {
+        onToggleLauncher: launcher.toggle()
         visible: startupCeremony.shellUiVisible
     }
     DesktopMod.Widgets {
@@ -34,6 +38,6 @@ ShellRoot {
     Osd {
     }
     Notifications {
-        ceremonySuppressed: !startupCeremony.shellUiVisible
+        ceremonySuppressed: !startupCeremony.shellUiVisible || launcher.muted
     }
 }
