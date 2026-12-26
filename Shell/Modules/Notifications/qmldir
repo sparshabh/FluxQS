@@ -1,0 +1,4 @@
+module qs.Modules.Notifications
+NotificationStack 1.0 NotificationStack.qml
+NotificationToast 1.0 NotificationToast.qml
+Notifications 1.0 Notifications.qml

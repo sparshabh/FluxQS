@@ -1,0 +1,6 @@
+module qs.Components.Animations
+Anim 1.0 Anim.qml
+CAnim 1.0 CAnim.qml
+SpringAnim 1.0 SpringAnim.qml
+FadeBehavior 1.0 FadeBehavior.qml
+ScaleBehavior 1.0 ScaleBehavior.qml

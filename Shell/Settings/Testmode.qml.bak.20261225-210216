@@ -1,0 +1,23 @@
+pragma Singleton
+
+import QtQuick
+import Quickshell
+
+QtObject {
+    id: testmode
+
+    // Master switch for testing laptop + desktop features together
+    property bool enabled: true
+
+    // Feature overrides (active when enabled === true)
+    property bool forceBattery: true
+    property bool forceCharging: true
+    property int mockBatteryPercent: 100
+    property bool forceTray: true
+    property bool forceControlsActive: true
+
+    // Helpers used by services/widgets
+    readonly property bool showBattery: enabled && forceBattery
+    readonly property bool showTray: enabled && forceTray
+    readonly property bool showControlsActive: enabled && forceControlsActive
+}

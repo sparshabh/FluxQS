@@ -1,0 +1,5 @@
+module qs.Modules.Desktop.Widgets
+Greeting 1.0 Greeting.qml
+Clock 1.0 Clock.qml
+Weather 1.0 Weather.qml
+Calendar 1.0 Calendar.qml

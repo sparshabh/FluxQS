@@ -1,0 +1,3 @@
+module qs.Modules.Shell
+FunctionKeys 1.0 FunctionKeys.qml
+Startup 1.0 Startup.qml

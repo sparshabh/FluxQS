@@ -1,0 +1,8 @@
+{
+  "_comment": [
+    "WARNING: Custom settings storage for import/export (Sources: Settings App, Settings Files).",
+    "BEHAVIOR: Auto-clears & imports via 'Settings.sh' every 1 min.",
+    "STATUS: DO NOT TOUCH until Settings App is created."
+  ]
+}
+
