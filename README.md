@@ -25,6 +25,7 @@ Disclaimer: Dont download anything, or your system might break 😭
 
 </div>
 
+---
 
 ## Application launcher
 
