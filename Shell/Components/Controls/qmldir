@@ -1,6 +1,0 @@
-module qs.Components.Controls
-StyledRect 1.0 StyledRect.qml
-StyledText 1.0 StyledText.qml
-IconButton 1.0 IconButton.qml
-IconTextButton 1.0 IconTextButton.qml
-DockButton 1.0 DockButton.qml

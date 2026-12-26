@@ -4,7 +4,7 @@ return {
 	browser = "firefox",
 	editor = "codium",
 	fileManager = "nautilus -w",
-	menu = "rofi -show drun",
+	menu = "qs ipc call launcher toggle",
 
 	-- Cursor
 	cursorTheme = "Bibata-Modern-Ice",

@@ -1,4 +1,0 @@
-module qs.Modules.Osd
-singleton Variables 1.0 Variables.qml
-Osd 1.0 Osd.qml
-OsdPill 1.0 OsdPill.qml
